@@ -1,0 +1,177 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, Cambria, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Dark mode defaults (Velvet Dusk) */
+  --bg-canvas: #0d0a0d;
+  --bg-surface: #161117;
+  --bg-elevated: #211922;
+  --bg-glass: rgba(23, 17, 24, 0.82);
+  --border-subtle: rgba(255, 232, 228, 0.09);
+  --border-strong: rgba(255, 232, 228, 0.18);
+  --text-primary: #fbf6f3;
+  --text-secondary: #c5b6bc;
+  --text-muted: #8c7b83;
+
+  /* Default rosewood accent */
+  --accent: #e58e88;
+  --accent-strong: #d46a74;
+  --accent-soft: rgba(229, 142, 136, 0.16);
+  --accent-glow: rgba(229, 142, 136, 0.28);
+  --accent-contrast: #160c10;
+  --shimmer: #f3caa9;
+}
+
+html.light {
+  --bg-canvas: #faf6f3;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f3ece8;
+  --bg-glass: rgba(255, 255, 255, 0.86);
+  --border-subtle: rgba(45, 26, 32, 0.09);
+  --border-strong: rgba(45, 26, 32, 0.18);
+  --text-primary: #21161b;
+  --text-secondary: #5c4951;
+  --text-muted: #8b767e;
+  --accent-contrast: #ffffff;
+}
+
+html[data-accent='rosewood'] {
+  --accent: #e58e88;
+  --accent-strong: #cf636f;
+  --accent-soft: rgba(229, 142, 136, 0.16);
+  --accent-glow: rgba(229, 142, 136, 0.28);
+  --shimmer: #f3caa9;
+}
+
+html.light[data-accent='rosewood'] {
+  --accent: #c55866;
+  --accent-strong: #a7404e;
+  --accent-soft: rgba(197, 88, 102, 0.12);
+  --accent-glow: rgba(197, 88, 102, 0.22);
+  --shimmer: #d98c6c;
+}
+
+html[data-accent='champagne'] {
+  --accent: #e6be8a;
+  --accent-strong: #cf9c5c;
+  --accent-soft: rgba(230, 190, 138, 0.16);
+  --accent-glow: rgba(230, 190, 138, 0.28);
+  --shimmer: #f7dfc0;
+}
+
+html.light[data-accent='champagne'] {
+  --accent: #b47e3c;
+  --accent-strong: #966428;
+  --accent-soft: rgba(180, 126, 60, 0.12);
+  --accent-glow: rgba(180, 126, 60, 0.22);
+  --shimmer: #cf9c5c;
+}
+
+html[data-accent='midnight'] {
+  --accent: #95aef5;
+  --accent-strong: #6d89e8;
+  --accent-soft: rgba(149, 174, 245, 0.16);
+  --accent-glow: rgba(149, 174, 245, 0.28);
+  --shimmer: #c8d6ff;
+}
+
+html.light[data-accent='midnight'] {
+  --accent: #4c68c9;
+  --accent-strong: #3752b0;
+  --accent-soft: rgba(76, 104, 201, 0.12);
+  --accent-glow: rgba(76, 104, 201, 0.22);
+  --shimmer: #7d96ea;
+}
+
+html[data-accent='sage'] {
+  --accent: #8dc9ad;
+  --accent-strong: #61ad8a;
+  --accent-soft: rgba(141, 201, 173, 0.16);
+  --accent-glow: rgba(141, 201, 173, 0.28);
+  --shimmer: #c4ebd7;
+}
+
+html.light[data-accent='sage'] {
+  --accent: #3d8b69;
+  --accent-strong: #2c7052;
+  --accent-soft: rgba(61, 139, 105, 0.12);
+  --accent-glow: rgba(61, 139, 105, 0.22);
+  --shimmer: #61ad8a;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.glass-panel {
+  background-color: var(--bg-glass);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-subtle);
+}
+
+.pb-safe {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.pt-safe {
+  padding-top: max(0.5rem, env(safe-area-inset-top));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.05);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 14s ease-in-out infinite;
+}
