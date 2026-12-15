@@ -55,14 +55,10 @@ Built on the Cloudflare full-stack platform:
    npx wrangler login
    ```
 
-2. **Create your D1 Database**
+2. **Create (or Auto-Provision) your D1 Database & R2 Bucket**
+   `wrangler.jsonc` omits `database_id` so Wrangler 4 automatically connects to an existing `vault-db` / `vault-media` by name (or auto-provisions them when running `npx wrangler deploy` with create permissions). To create them manually beforehand:
    ```bash
    npx wrangler d1 create vault-db
-   ```
-   Copy the returned `database_id` into `wrangler.jsonc` under `d1_databases[0].database_id`.
-
-3. **Create your R2 Bucket**
-   ```bash
    npx wrangler r2 bucket create vault-media
    ```
 
